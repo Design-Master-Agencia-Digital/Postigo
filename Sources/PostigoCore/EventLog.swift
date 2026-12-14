@@ -50,10 +50,12 @@ public final class EventLog {
         let detail = event.detail.replacingOccurrences(of: "\n", with: " ")
         let line = "{\"ts\":\"\(ts)\",\"kind\":\"\(event.kind.rawValue)\",\"detail\":\(jsonString(detail))}\n"
         if !FileManager.default.fileExists(atPath: url.path) {
-            FileManager.default.createFile(atPath: url.path, contents: nil)
+            FileManager.default.createFile(atPath: url.path, contents: nil, attributes: [.posixPermissions: 0o600])
         }
         guard let handle = try? FileHandle(forWritingTo: url) else { return }
         defer { try? handle.close() }
+        // Owner-only: on a shared root other accounts could read when the owner was away.
+        fchmod(handle.fileDescriptor, 0o600)
         _ = try? handle.seekToEnd()
         if let data = line.data(using: .utf8) {
             try? handle.write(contentsOf: data)
@@ -81,6 +83,7 @@ public final class EventLog {
         guard lines.count > 2500 else { return }
         let kept = lines.suffix(2000).joined(separator: "\n") + "\n"
         try? kept.write(to: url, atomically: true, encoding: String.Encoding.utf8)
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
     }
 
     private func jsonString(_ value: String) -> String {

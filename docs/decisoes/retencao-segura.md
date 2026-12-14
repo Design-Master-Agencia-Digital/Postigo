@@ -40,3 +40,10 @@ A cobertura adicionada mantém essa garantia e preserva o uso de uma raiz que se
 - `./check.sh`: suíte Swift completa, release build, smoke e validação do pacote.
 - `Postigo --smoke` também verifica permissões e que a limpeza não apague a fixture
   externa por link; pode validar o binário baixado da release, sem câmera nem UI.
+
+## Registro de eventos (14/12/2026)
+
+`events.jsonl` na raiz guarda quando o dono saiu e voltou. Nasce 600 e é reapertado
+para 600 a cada escrita e depois do corte das 2.000 linhas, então arquivo antigo 644
+se corrige sozinho. A raiz continua no modo que o usuário escolheu.
+Freio: `DiskQuotaTests.testEventLogIsOwnerOnly`.

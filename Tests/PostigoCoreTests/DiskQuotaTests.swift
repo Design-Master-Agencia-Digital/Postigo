@@ -278,6 +278,27 @@ final class DiskQuotaTests: XCTestCase {
         XCTAssertTrue(text.contains("motion"))
     }
 
+    // events.jsonl tells when the owner left/returned; on a shared root it must stay owner-only.
+    func testEventLogIsOwnerOnly() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let log = EventLog(root: dir)
+        func mode() throws -> Int {
+            (try FileManager.default.attributesOfItem(atPath: log.url.path)[.posixPermissions] as! NSNumber).intValue
+        }
+        log.append(LogEvent(kind: .awayStart))
+        XCTAssertEqual(try mode(), 0o600, "new log")
+
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: log.url.path)
+        log.append(LogEvent(kind: .awayWake))
+        XCTAssertEqual(try mode(), 0o600, "legacy 644 log")
+
+        for i in 0..<2600 { log.append(LogEvent(kind: .note, detail: "\(i)")) }
+        XCTAssertEqual(try mode(), 0o600, "after trim rewrite")
+        XCTAssertTrue(log.formatted(limit: 1).contains("2599"))
+    }
+
     private func file(
         _ name: String,
         bytes: Int64,
