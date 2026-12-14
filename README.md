@@ -11,12 +11,12 @@ A portinhola na porta por onde se olha quem chegou. Fica na barra de menu do Mac
 Cola isto no Terminal e aperta Enter. Não precisa de Xcode, Git, nem conta.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alandebortolo/Postigo/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Design-Master-Agencia-Digital/Postigo/main/install.sh | bash
 ```
 
 Ele baixa o app, põe em `~/Applications`, tira o aviso de “desenvolvedor não identificado” e abre. Mac com chip da Apple (M1 ou mais novo) e macOS 14 ou mais novo.
 
-Se o Terminal te assustar: [baixa o Postigo.zip](https://github.com/alandebortolo/Postigo/releases/latest), dá dois cliques, arrasta o `Postigo.app` para Aplicativos, depois **clica com o botão direito > Abrir**.
+Se o Terminal te assustar: [baixa o Postigo.zip](https://github.com/Design-Master-Agencia-Digital/Postigo/releases/latest), dá dois cliques, arrasta o `Postigo.app` para Aplicativos, depois **clica com o botão direito > Abrir**.
 
 O ícone mora na barra de menu, em cima à direita. Não aparece no Dock.
 
@@ -54,7 +54,7 @@ killall Postigo 2>/dev/null; rm -rf ~/Applications/Postigo.app
 Quem já tem Xcode:
 
 ```bash
-git clone https://github.com/alandebortolo/Postigo.git
+git clone https://github.com/Design-Master-Agencia-Digital/Postigo.git
 cd Postigo
 make install
 ```

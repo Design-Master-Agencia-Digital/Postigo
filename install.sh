@@ -1,9 +1,9 @@
 #!/bin/bash
 # Postigo — cola esta linha no Terminal e aperta Enter:
-#   curl -fsSL https://raw.githubusercontent.com/alandebortolo/Postigo/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Design-Master-Agencia-Digital/Postigo/main/install.sh | bash
 set -euo pipefail
 
-REPO="alandebortolo/Postigo"
+REPO="Design-Master-Agencia-Digital/Postigo"
 DEST="${HOME}/Applications"
 APP="${DEST}/Postigo.app"
 ZIP_URL="https://github.com/${REPO}/releases/latest/download/Postigo.zip"
